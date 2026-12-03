@@ -374,6 +374,7 @@ gb_internal lbProcedure *lb_create_procedure(lbModule *m, Entity *entity, bool i
 
 	if (pt->Proc.calling_convention == ProcCC_Naked) {
 		lb_add_attribute_to_proc(m, p->value, "naked");
+		lb_add_attribute_to_proc(m, p->value, "noinline");
 	}
 
 	if (!entity->Procedure.is_foreign && build_context.disable_red_zone) {
