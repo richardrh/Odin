@@ -6399,6 +6399,7 @@ gb_internal Ast *parse_stmt(AstFile *f) {
 		// This is always an error because all valid file tags will have been processed in `parse_file` already.
 		// Any remaining file tags must be past the package line and thus invalid.
 		syntax_error(token, "Lines starting with #+ (file tags) are only allowed before the package line.");
+		advance_token(f);
 		return ast_bad_stmt(f, token, f->curr_token);
 	}
 
