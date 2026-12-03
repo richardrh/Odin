@@ -2707,6 +2707,8 @@ gb_internal bool is_type_indexable(Type *t) {
 		return true;
 	case Type_Matrix:
 		return true;
+	case Type_Struct:
+		return bt->Struct.soa_kind != StructSoa_None;
 	}
 	return false;
 }
@@ -2725,6 +2727,8 @@ gb_internal bool is_type_sliceable(Type *t) {
 		return false;
 	case Type_Matrix:
 		return false;
+	case Type_Struct:
+		return bt->Struct.soa_kind != StructSoa_None;
 	}
 	return false;
 }
