@@ -573,6 +573,9 @@ fi
 $ODIN run ../test_issue_8729 $COMMON
 $ODIN run ../test_issue_8729_in_only $COMMON
 $ODIN run ../test_issue_8729_in_only $COMMON -dynamic-map-calls
+if [[ "$(uname -m)" == "x86_64" || "$(uname -m)" == "amd64" ]]; then
+	$ODIN run ../test_issue_8662 $COMMON -o:speed
+fi
 $ODIN build ../test_issue_5097 $COMMON
 $ODIN build ../test_issue_5097-2 $COMMON
 $ODIN build ../test_issue_5265 $COMMON

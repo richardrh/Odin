@@ -168,6 +168,7 @@ findstr /c:"DW_CC_nocall" dwarf_nocall_windows\*.ll >nul && exit /b 1
 %ODIN% run "..\test_issue_8729" %COMMON% || exit /b
 %ODIN% run "..\test_issue_8729_in_only" %COMMON% || exit /b
 %ODIN% run "..\test_issue_8729_in_only" %COMMON% -dynamic-map-calls || exit /b
+%ODIN% run "..\test_issue_8662" %COMMON% -o:speed || exit /b
 
 @rem #########################################################################################################
 
