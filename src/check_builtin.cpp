@@ -9009,6 +9009,10 @@ gb_internal bool check_builtin_procedure(CheckerContext *c, Operand *operand, As
 			}
 
 			TypeAndValue tav = type_and_value_of_expr(proc);
+			if (e->kind == Entity_Procedure && tav.value.kind != ExactValue_Procedure) {
+				// NOTE: e.g. a procedure group call, where 'e' is the resolved overload
+				tav.value = exact_value_procedure(proc);
+			}
 
 
 			operand->type       = e->type;
