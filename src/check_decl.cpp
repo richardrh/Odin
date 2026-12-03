@@ -824,6 +824,8 @@ gb_internal void check_const_decl(CheckerContext *ctx, Entity *e, Ast *type_expr
 		}
 	}
 
+	DeclInfo *decl = decl_info_of_entity(e);
+
 	check_init_constant(ctx, e, &operand);
 
 	if (operand.mode == Addressing_Invalid ||
@@ -834,9 +836,14 @@ gb_internal void check_const_decl(CheckerContext *ctx, Entity *e, Ast *type_expr
 	}
 
 
-	DeclInfo *decl = decl_info_of_entity(e);
 	if (decl != nullptr) {
-		check_decl_attributes(ctx, decl->attributes, const_decl_attribute, nullptr);
+		if (e->flags & EntityFlag_Overridden) {
+			if (decl->attributes.count > 0) {
+				error(decl->attributes[0], "Constant alias declarations cannot have attributes");
+			}
+		} else {
+			check_decl_attributes(ctx, decl->attributes, const_decl_attribute, nullptr);
+		}
 	}
 }
 
